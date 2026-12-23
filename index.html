@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northcrest Consulting Inc. | Engineering Excellence</title>
+  <meta name="description" content="Engineering Excellence. Trusted Solutions. Multidisciplinary Engineering, Energy Infrastructure, and Project Delivery." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#0A192F',
+              primary: '#112240',
+              light: '#233554',
+              accent: '#D4AF37',
+              accentHover: '#F3E5AB',
+              surface: '#F8FAFC',
+              slate: '#8892B0',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            heading: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            'glow': '0 0 20px rgba(212, 175, 55, 0.15)',
+            'float': '0 10px 30px -10px rgba(2,12,27,0.1)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; color: #334155; }
+    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.8s ease-out forwards; }
+    
+    /* Hero Slideshow Transitions */
+    .hero-slide {
+      transition: opacity 1.5s ease-in-out, transform 6s ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-white antialiased selection:bg-brand-accent selection:text-brand-dark">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-brand-dark text-gray-300 text-xs sm:text-sm py-2 px-4 border-b border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-3 text-center sm:text-left font-medium tracking-wide">
+        <span class="text-brand-accent uppercase text-[10px] tracking-[0.2em]">Serving Canada & India</span>
+        <span class="hidden md:inline text-gray-600">|</span>
+        <span class="hidden md:inline">Engineering Excellence. Trusted Solutions.</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-6">
+        <a href="mailto:project@northcrestconsulting.ca" class="hover:text-brand-accent transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+          project@northcrestconsulting.ca
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between">
+      <!-- Official Logo -->
+      <a href="#home" class="flex items-center group">
+        <img src="Logo.png" alt="Northcrest Consulting Inc. Logo" class="h-20 w-auto object-contain transition-transform group-hover:scale-105" />
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-8 font-medium text-brand-dark text-sm">
+        <a href="#home" class="hover:text-brand-accent transition relative group">Home</a>
+        <a href="#about" class="hover:text-brand-accent transition relative group">Who We Are</a>
+        <a href="#services" class="hover:text-brand-accent transition relative group">Services</a>
+        <a href="#" onclick="alert('Projects page is currently in maintenance. Please check back later!'); return false;" class="hover:text-brand-accent transition">Projects</a>
+        <a href="#" onclick="alert('Technology page is currently in maintenance. Please check back later!'); return false;" class="hover:text-brand-accent transition">Technology</a>
+        <a href="#contact" class="bg-brand-dark hover:bg-brand-primary text-white px-6 py-2.5 rounded text-sm font-bold tracking-wide uppercase transition shadow-float">
+          Contact Us
+        </a>
+      </nav>
+
+      <!-- Mobile Toggle -->
+      <button id="mobile-btn" class="lg:hidden p-2 text-brand-dark hover:text-brand-accent transition" aria-label="Toggle menu">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 shadow-xl absolute w-full left-0">
+      <div class="flex flex-col px-6 py-4 space-y-4">
+        <a href="#home" class="font-bold text-brand-dark hover:text-brand-accent text-lg">Home</a>
+        <a href="#about" class="font-bold text-brand-dark hover:text-brand-accent text-lg">Who We Are</a>
+        <a href="#services" class="font-bold text-brand-dark hover:text-brand-accent text-lg">Services</a>
+        <a href="#" onclick="alert('Projects page is currently in maintenance. Please check back later!'); return false;" class="font-bold text-brand-dark hover:text-brand-accent text-lg">Projects</a>
+        <a href="#" onclick="alert('Technology page is currently in maintenance. Please check back later!'); return false;" class="font-bold text-brand-dark hover:text-brand-accent text-lg">Technology</a>
+        <a href="#contact" class="text-center bg-brand-dark text-white font-bold py-3 rounded mt-2">Contact Us</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section with Slideshow -->
+  <section id="home" class="relative bg-brand-dark overflow-hidden min-h-[85vh] flex items-center">
+    <!-- Slideshow Images -->
+    <div class="absolute inset-0 z-0">
+      <img src="image_dba0ab.jpg" class="hero-slide active absolute inset-0 w-full h-full object-cover opacity-100 scale-105" alt="Commercial Buildings" />
+      <img src="image_dba0c3.jpg" class="hero-slide absolute inset-0 w-full h-full object-cover opacity-0 scale-100" alt="Engineering Technology" />
+      <img src="image_dba0c6.jpg" class="hero-slide absolute inset-0 w-full h-full object-cover opacity-0 scale-100" alt="Solar Infrastructure" />
+      <!-- Dark overlay to ensure text readability -->
+      <div class="absolute inset-0 bg-brand-dark/80 mix-blend-multiply"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/80 to-transparent"></div>
+    </div>
+    
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 w-full">
+      <div class="max-w-3xl space-y-8 animate-fade-up">
+        
+        <div class="inline-flex items-center gap-3 bg-white/10 border border-brand-accent/30 text-brand-accent text-xs font-bold tracking-[0.15em] uppercase px-4 py-2 rounded shadow-glow backdrop-blur-md">
+          <span class="w-2 h-2 rounded-full bg-brand-accent animate-pulse"></span>
+          Multidisciplinary Engineering | Energy Infrastructure
+        </div>
+        
+        <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.1] tracking-tight text-white drop-shadow-lg">
+          Engineering Excellence.<br/>
+          <span class="text-brand-accent">Trusted Solutions.</span>
+        </h1>
+        
+        <p class="text-lg sm:text-xl text-gray-300 max-w-2xl leading-relaxed font-light drop-shadow">
+          Northcrest Consulting Inc. provides integrated engineering, design, energy, and project delivery solutions for residential, commercial, institutional, industrial, and infrastructure developments.
+        </p>
+        
+        <div class="flex flex-wrap gap-4 pt-4">
+          <a href="#services" class="bg-brand-accent hover:bg-white text-brand-dark font-bold px-8 py-4 rounded transition duration-300 shadow-float text-sm uppercase tracking-wider">
+            Explore Our Services
+          </a>
+          <a href="#contact" class="border border-white/50 hover:bg-white hover:text-brand-dark text-white font-bold px-8 py-4 rounded transition duration-300 text-sm uppercase tracking-wider backdrop-blur-sm">
+            Discuss Your Project
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Introduction / Who We Are -->
+  <section id="about" class="py-24 bg-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="space-y-6">
+          <div class="flex items-center gap-4 mb-8">
+            <div class="w-12 h-1 bg-brand-accent"></div>
+            <h2 class="text-brand-dark font-bold text-sm tracking-[0.2em] uppercase">Who We Are</h2>
+          </div>
+          
+          <h3 class="text-3xl md:text-4xl font-extrabold text-brand-dark leading-tight">
+            Engineering Expertise.<br/>
+            <span class="text-brand-accent">Practical Thinking.</span><br/>
+            Integrated Delivery.
+          </h3>
+          
+          <p class="text-gray-600 leading-relaxed text-lg">
+            Northcrest Consulting Inc. is an engineering and energy solutions company focused on delivering reliable, technically sound, and commercially practical solutions. We bring together engineering expertise, technical innovation, and practical project experience to deliver coordinated, efficient, and constructible solutions.
+          </p>
+          <p class="text-gray-600 leading-relaxed text-lg">
+            Our approach combines Canadian project experience with extensive engineering experience in India, enabling us to support projects across different markets, technical requirements, and delivery environments.
+          </p>
+          
+          <ul class="space-y-4 pt-4">
+            <li class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-brand-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span class="text-brand-dark font-medium">Engineering-led solutions supported by sound technical analysis.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-brand-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span class="text-brand-dark font-medium">Integrated electrical and mechanical design coordination.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-brand-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+              <span class="text-brand-dark font-medium">Practical, code-conscious and construction-ready documentation.</span>
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Corporate Buildings Image -->
+        <div class="relative">
+          <div class="absolute inset-0 bg-brand-accent translate-x-4 translate-y-4 rounded-lg"></div>
+          <img src="Pic3.png" alt="Commercial Skyscrapers" class="relative rounded-lg shadow-xl w-full h-[500px] object-cover" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Services Overview -->
+  <section id="services" class="py-24 bg-brand-surface border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-brand-accent font-bold text-sm tracking-[0.2em] uppercase mb-4">Our Engineering Services</h2>
+        <h3 class="text-3xl md:text-5xl font-extrabold text-brand-dark leading-tight">Comprehensive Technical Capabilities</h3>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        
+        <!-- Service 1 -->
+        <div class="bg-white p-10 rounded-xl shadow-float border border-gray-100 group hover:border-brand-accent/50 transition duration-300">
+          <div class="text-5xl font-heading font-bold text-brand-accent/20 mb-4 group-hover:text-brand-accent/40 transition">01.</div>
+          <h4 class="text-2xl font-bold text-brand-dark mb-4">Electrical Engineering</h4>
+          <p class="text-gray-600 mb-6 leading-relaxed">
+            Comprehensive electrical engineering and design services for residential, commercial, institutional, industrial, and infrastructure projects. From load assessments to detailed engineering.
+          </p>
+          <ul class="space-y-2 text-sm text-gray-600">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-accent"></span> Power distribution & single-line diagrams</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-accent"></span> Load calculations & demand assessments</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-accent"></span> Short-circuit & fault-current studies</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-accent"></span> Fire alarm, security, and communication systems</li>
+          </ul>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="bg-white p-10 rounded-xl shadow-float border border-gray-100 group hover:border-brand-accent/50 transition duration-300">
+          <div class="text-5xl font-heading font-bold text-brand-accent/20 mb-4 group-hover:text-brand-accent/40 transition">02.</div>
+          <h4 class="text-2xl font-bold text-brand-dark mb-4">Mechanical Engineering</h4>
+          <p class="text-gray-600 mb-6 leading-relaxed">
+            Coordinated mechanical engineering focusing on efficient, practical, and integrated systems that support building functionality, energy performance, and maintainability.
+          </p>
+          <ul class="space-y-2 text-sm text-gray-600">
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-accent"></span> HVAC system design & engineering</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-accent"></span> Heating and cooling load calculations</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-accent"></span> Plumbing and drainage system design</li>
+            <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-accent"></span> Mechanical piping and equipment coordination</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specialized Services: Solar (with Image) -->
+  <section class="py-24 bg-white border-t border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-16 items-center">
+      <div class="order-2 lg:order-1 relative">
+        <div class="absolute inset-0 bg-brand-dark translate-x-4 -translate-y-4 rounded-lg"></div>
+        <img src="Pic1.png" alt="Solar Panel Installation" class="relative rounded-lg shadow-xl w-full h-[450px] object-cover" />
+      </div>
+      <div class="order-1 lg:order-2 space-y-6">
+        <div class="text-5xl font-heading font-bold text-brand-accent/20 mb-2">03.</div>
+        <h3 class="text-3xl font-extrabold text-brand-dark leading-tight">Solar Energy & Renewable Power Solutions</h3>
+        <p class="text-gray-600 leading-relaxed text-lg">
+          From Engineering Design to Turnkey Solar EPC Delivery. We help clients evaluate renewable energy opportunities and develop technically sound solar solutions that align with their energy objectives, site conditions and project budgets.
+        </p>
+        <ul class="space-y-3 pt-4">
+          <li class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-brand-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <span class="text-brand-dark font-medium">Commercial and industrial solar PV engineering.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-brand-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <span class="text-brand-dark font-medium">Turnkey Solar EPC Delivery (Procurement, Installation, Commissioning).</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-brand-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <span class="text-brand-dark font-medium">DC and AC system sizing & string configuration.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technology & Digital Design (with Image) -->
+  <section class="py-24 bg-brand-surface border-y border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-16 items-center">
+      <div class="space-y-6">
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-12 h-1 bg-brand-accent"></div>
+          <h2 class="text-brand-dark font-bold text-sm tracking-[0.2em] uppercase">Engineering Technology</h2>
+        </div>
+        <h3 class="text-3xl font-extrabold text-brand-dark leading-tight">Technology-Driven Engineering. Coordinated Project Delivery.</h3>
+        <p class="text-gray-600 leading-relaxed text-lg">
+          We use established engineering design, calculation and digital coordination platforms to support accurate documentation, technical analysis and multidisciplinary project delivery.
+        </p>
+        <ul class="space-y-3 pt-4">
+          <li class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-brand-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <span class="text-brand-dark font-medium"><strong>Design & Drafting:</strong> Autodesk Revit, AutoCAD, BIM, Navisworks.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-brand-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <span class="text-brand-dark font-medium"><strong>Electrical Analysis:</strong> ETAP power system modelling, short-circuit & coordination studies.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-brand-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <span class="text-brand-dark font-medium"><strong>Solar Analysis:</strong> HelioScope PV system design and energy modelling.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="relative">
+        <div class="absolute inset-0 bg-brand-accent -translate-x-4 translate-y-4 rounded-lg"></div>
+        <img src="Pic2.png" alt="Engineer working on BIM models" class="relative rounded-lg shadow-xl w-full h-[450px] object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Process & Why Us -->
+  <section class="py-24 bg-brand-dark text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-16">
+      
+      <!-- Left side: Process -->
+      <div>
+        <h2 class="text-brand-accent font-bold text-sm tracking-[0.2em] uppercase mb-4">Our Project Delivery Process</h2>
+        <h3 class="text-3xl font-extrabold mb-10">From Concept to Completion</h3>
+        
+        <div class="space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-brand-accent before:to-brand-primary">
+          <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-brand-dark bg-brand-accent text-brand-dark font-bold shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-glow z-10">1</div>
+            <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-brand-primary p-5 rounded-lg border border-white/10">
+              <h4 class="font-bold text-lg text-white mb-1">Understand & Assess</h4>
+              <p class="text-sm text-brand-slate">Review objectives, evaluate site conditions, and complete feasibility assessments.</p>
+            </div>
+          </div>
+          <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-brand-dark bg-brand-light text-brand-accent font-bold shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">2</div>
+            <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-brand-primary p-5 rounded-lg border border-white/10">
+              <h4 class="font-bold text-lg text-white mb-1">Design & Coordinate</h4>
+              <p class="text-sm text-brand-slate">Develop coordinated engineering designs, calculations, and work with stakeholders.</p>
+            </div>
+          </div>
+          <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-brand-dark bg-brand-light text-brand-accent font-bold shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">3</div>
+            <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-brand-primary p-5 rounded-lg border border-white/10">
+              <h4 class="font-bold text-lg text-white mb-1">Execute & Handover</h4>
+              <p class="text-sm text-brand-slate">Support construction, commissioning, documentation, and project closeout.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side: Why Us -->
+      <div>
+        <h2 class="text-brand-accent font-bold text-sm tracking-[0.2em] uppercase mb-4">Why Northcrest</h2>
+        <h3 class="text-3xl font-extrabold mb-8">A Collaborative Engineering Partner</h3>
+        
+        <div class="grid gap-4">
+          <div class="bg-brand-primary p-5 rounded-lg border border-white/5 hover:border-brand-accent/50 transition">
+            <h4 class="text-brand-accent font-bold text-lg mb-1">Multidisciplinary Expertise</h4>
+            <p class="text-brand-slate text-sm">Integrated electrical, mechanical, renewable energy and project delivery capabilities.</p>
+          </div>
+          <div class="bg-brand-primary p-5 rounded-lg border border-white/5 hover:border-brand-accent/50 transition">
+            <h4 class="text-brand-accent font-bold text-lg mb-1">International Perspective</h4>
+            <p class="text-brand-slate text-sm">Canadian professional engineering experience combined with extensive engineering experience in India.</p>
+          </div>
+          <div class="bg-brand-primary p-5 rounded-lg border border-white/5 hover:border-brand-accent/50 transition">
+            <h4 class="text-brand-accent font-bold text-lg mb-1">Practical Design Approach</h4>
+            <p class="text-brand-slate text-sm">Solutions developed with attention to constructability, coordination, cost and project requirements.</p>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- Contact CTA Section -->
+  <section id="contact" class="py-24 bg-brand-accent relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#000_1px,transparent_1px)] [background-size:20px_20px]"></div>
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative text-center">
+      <h2 class="text-3xl md:text-5xl font-extrabold text-brand-dark mb-6">Let's Discuss Your Next Project.</h2>
+      <p class="text-brand-dark/80 text-lg md:text-xl max-w-3xl mx-auto mb-10 font-medium">
+        Whether you are planning a residential development, commercial building, industrial facility, solar PV installation or EV charging project, Northcrest Consulting Inc. is ready to support you.
+      </p>
+      
+      <div class="bg-white p-8 md:p-12 rounded-2xl shadow-2xl max-w-2xl mx-auto text-left">
+        <div class="space-y-6">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-full bg-brand-surface flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-brand-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+            </div>
+            <div>
+              <h4 class="font-bold text-brand-dark text-lg">Email Us</h4>
+              <a href="mailto:project@northcrestconsulting.ca" class="text-brand-primary hover:text-brand-accent transition underline font-medium">project@northcrestconsulting.ca</a>
+            </div>
+          </div>
+          
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-full bg-brand-surface flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-brand-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+            </div>
+            <div>
+              <h4 class="font-bold text-brand-dark text-lg">Locations</h4>
+              <p class="text-gray-600">Ontario, Canada<br/>Ahmedabad, Gujarat, India</p>
+            </div>
+          </div>
+        </div>
+        
+        <a href="mailto:project@northcrestconsulting.ca" class="mt-8 w-full block text-center bg-brand-dark hover:bg-brand-primary text-white font-bold py-4 rounded-lg transition duration-300 shadow-lg uppercase tracking-wide">
+          Send an Enquiry
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#050d1a] text-brand-slate py-16 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-12 gap-12">
+      
+      <div class="md:col-span-5 space-y-6">
+        <a href="#home" class="inline-block bg-white p-2 rounded-lg">
+          <img src="Logo.png" alt="Northcrest Consulting Inc." class="h-16 w-auto object-contain" />
+        </a>
+        <p class="text-sm leading-relaxed pr-8">
+          Professional engineering services are provided through appropriately licensed professionals and authorized practice arrangements in the applicable jurisdiction.
+        </p>
+      </div>
+
+      <div class="md:col-span-3">
+        <h4 class="font-bold text-white mb-6 uppercase tracking-wider text-sm">Quick Links</h4>
+        <ul class="space-y-3 text-sm">
+          <li><a href="#home" class="hover:text-brand-accent transition">Home</a></li>
+          <li><a href="#about" class="hover:text-brand-accent transition">Who We Are</a></li>
+          <li><a href="#services" class="hover:text-brand-accent transition">Services</a></li>
+          <li><a href="#contact" class="hover:text-brand-accent transition">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-4">
+        <h4 class="font-bold text-white mb-6 uppercase tracking-wider text-sm">Expertise</h4>
+        <ul class="space-y-3 text-sm">
+          <li><span class="text-brand-accent/50 mr-2">▪</span> Electrical Engineering</li>
+          <li><span class="text-brand-accent/50 mr-2">▪</span> Mechanical Engineering</li>
+          <li><span class="text-brand-accent/50 mr-2">▪</span> Solar Energy & EPC Delivery</li>
+          <li><span class="text-brand-accent/50 mr-2">▪</span> EV Charging Infrastructure</li>
+        </ul>
+      </div>
+      
+    </div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 pt-8 border-t border-white/10 text-xs text-center flex flex-col md:flex-row justify-between items-center gap-4">
+      <span>© 2026 Northcrest Consulting Inc. All rights reserved.</span>
+      <span class="text-brand-accent font-medium tracking-widest uppercase text-[10px]">Engineering Excellence. Trusted Solutions.</span>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- NORTHCREST SUPPORT CHATBOT WIDGET          -->
+  <!-- ========================================== -->
+  <div id="nc-chatbot-wrapper" style="position: fixed; bottom: 25px; right: 25px; z-index: 9999; font-family: 'Inter', system-ui, sans-serif;">
+      
+      <!-- WhatsApp-Style Notification Bubble -->
+      <div id="nc-notification-badge" onclick="toggleNcChat()" style="position: absolute; top: -45px; right: 0; background: #ffffff; color: #0A192F; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 6px; cursor: pointer; border: 1px solid #e2e8f0; animation: bounceBadge 2s infinite;">
+          <span style="width: 8px; height: 8px; background: #22c55e; border-radius: 50%; display: inline-block;"></span>
+          Hi! Need any help? 👋
+      </div>
+
+      <!-- Floating Chat Toggle Button -->
+      <button id="nc-chat-btn" onclick="toggleNcChat()" style="width: 60px; height: 60px; background-color: #0A192F; color: #D4AF37; border: 2px solid #D4AF37; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(10,25,47,0.3); transition: transform 0.3s ease;">
+          <svg id="nc-chat-icon" style="width: 28px; height: 28px;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+          </svg>
+      </button>
+
+      <!-- Chat Box Window (Hidden by Default) -->
+      <div id="nc-chat-window" style="display: none; width: 340px; height: 460px; background: #ffffff; border-radius: 16px; box-shadow: 0 15px 35px rgba(10,25,47,0.2); flex-direction: column; overflow: hidden; position: absolute; bottom: 75px; right: 0; border: 1px solid #e2e8f0; animation: fadeInChat 0.3s ease;">
+          
+          <!-- Header -->
+          <div style="background: #0A192F; color: white; padding: 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #D4AF37;">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                  <div style="position: relative;">
+                      <div style="width: 36px; height: 36px; background: #D4AF37; color: #0A192F; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; font-family: 'Plus Jakarta Sans', sans-serif;">NC</div>
+                      <span style="position: absolute; bottom: 0; right: 0; width: 10px; height: 10px; background: #22c55e; border: 2px solid #0A192F; border-radius: 50%;"></span>
+                  </div>
+                  <div>
+                      <h4 style="margin: 0; font-size: 14px; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif;">Northcrest Support</h4>
+                      <span style="font-size: 10px; color: #8892B0; letter-spacing: 0.05em;">Online | Engineering Team</span>
+                  </div>
+              </div>
+              <button onclick="toggleNcChat()" style="background: none; border: none; color: #ffffff; font-size: 20px; cursor: pointer; padding: 4px;">&times;</button>
+          </div>
+
+          <!-- Messages Area -->
+          <div id="nc-chat-messages" style="flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: #F8FAFC;"></div>
+
+          <!-- Quick Suggestions Pill Buttons -->
+          <div style="padding: 6px 12px; background: #F8FAFC; display: flex; gap: 6px; overflow-x: auto; border-top: 1px solid #f1f5f9;">
+              <button onclick="sendQuickQuery('Project Enquiry')" style="background: #e2e8f0; border: none; border-radius: 12px; padding: 4px 10px; font-size: 11px; cursor: pointer; color: #0A192F; white-space: nowrap;">📊 Project Enquiry</button>
+              <button onclick="sendQuickQuery('Call Support')" style="background: #e2e8f0; border: none; border-radius: 12px; padding: 4px 10px; font-size: 11px; cursor: pointer; color: #0A192F; white-space: nowrap;">📞 Speak to Expert</button>
+          </div>
+
+          <!-- Input Area -->
+          <div style="padding: 12px; border-top: 1px solid #e2e8f0; display: flex; background: white;">
+              <input type="text" id="nc-chat-input" placeholder="Type your question here..." style="flex: 1; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; font-size: 13px;" onkeypress="handleNcKey(event)">
+              <button onclick="handleNcUserMessage()" style="background: #0A192F; color: #D4AF37; border: none; padding: 0 16px; margin-left: 8px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 13px; transition: background 0.2s;">Send</button>
+          </div>
+      </div>
+  </div>
+
+  <style>
+      @keyframes bounceBadge {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-4px); }
+      }
+      @keyframes fadeInChat {
+          from { opacity: 0; transform: translateY(10px) scale(0.95); }
+          to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+  </style>
+
+  <script>
+      let ncChatOpen = false;
+      let ncGreeted = false;
+
+      function toggleNcChat() {
+          ncChatOpen = !ncChatOpen;
+          const windowEl = document.getElementById('nc-chat-window');
+          const badgeEl = document.getElementById('nc-notification-badge');
+          
+          windowEl.style.display = ncChatOpen ? 'flex' : 'none';
+          if(ncChatOpen && badgeEl) {
+              badgeEl.style.display = 'none'; // Hide notification bubble once opened
+          }
+
+          // Trigger greeting on first open
+          if (ncChatOpen && !ncGreeted) {
+              setTimeout(() => {
+                  appendNcMessage("bot", "Hi! Need any help with your engineering or project needs today?");
+              }, 300);
+              ncGreeted = true;
+          }
+      }
+
+      function appendNcMessage(sender, text) {
+          const msgContainer = document.getElementById('nc-chat-messages');
+          const bubble = document.createElement('div');
+          bubble.style.maxWidth = '82%';
+          bubble.style.padding = '10px 14px';
+          bubble.style.borderRadius = '12px';
+          bubble.style.fontSize = '13px';
+          bubble.style.lineHeight = '1.4';
+
+          if (sender === "bot") {
+              bubble.style.background = '#ffffff';
+              bubble.style.color = '#334155';
+              bubble.style.alignSelf = 'flex-start';
+              bubble.style.border = '1px solid #e2e8f0';
+              bubble.style.boxShadow = '0 1px 2px rgba(0,0,0,0.05)';
+          } else {
+              bubble.style.background = '#0A192F';
+              bubble.style.color = 'white';
+              bubble.style.alignSelf = 'flex-end';
+          }
+          
+          bubble.innerHTML = text;
+          msgContainer.appendChild(bubble);
+          msgContainer.scrollTop = msgContainer.scrollHeight;
+      }
+
+      function processUserText(text) {
+          appendNcMessage("user", text);
+          
+          setTimeout(() => {
+              const lowerText = text.toLowerCase();
+              let responseHtml = "";
+
+              // Intelligent Routing Logic:
+              if (lowerText.includes('project') || lowerText.includes('email') || lowerText.includes('cost') || lowerText.includes('quote') || lowerText.includes('service')) {
+                  responseHtml = `For project inquiries, please email our team directly at <a href="mailto:project@northcrestconsulting.ca" style="color: #0A192F; font-weight: bold; text-decoration: underline;">project@northcrestconsulting.ca</a> and we'll get back to you promptly!`;
+              } else {
+                  responseHtml = `For immediate assistance with this, please give us a direct call at <a href="tel:+16399160586" style="color: #0A192F; font-weight: bold; text-decoration: underline;">+1 (639) 916-0586</a>.`;
+              }
+
+              appendNcMessage("bot", responseHtml);
+          }, 600);
+      }
+
+      function handleNcUserMessage() {
+          const inputEl = document.getElementById('nc-chat-input');
+          const val = inputEl.value.trim();
+          if (!val) return;
+          inputEl.value = '';
+          processUserText(val);
+      }
+
+      function sendQuickQuery(queryType) {
+          if(queryType === 'Project Enquiry') {
+              processUserText("I would like to submit a project enquiry.");
+          } else {
+              processUserText("I need to speak with support over the phone.");
+          }
+      }
+
+      function handleNcKey(e) {
+          if (e.key === 'Enter') {
+              handleNcUserMessage();
+          }
+      }
+  </script>
+  <!-- ========================================== -->
+
+  <!-- Interactive Scripts -->
+  <script>
+    // Mobile menu toggle
+    const mobileBtn = document.getElementById('mobile-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu on click
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Hero Background Slideshow Logic
+    document.addEventListener("DOMContentLoaded", () => {
+      const slides = document.querySelectorAll('.hero-slide');
+      if (slides.length > 1) {
+        let currentSlide = 0;
+        setInterval(() => {
+          // Fade out current
+          slides[currentSlide].classList.remove('opacity-100', 'scale-105');
+          slides[currentSlide].classList.add('opacity-0', 'scale-100');
+          
+          // Move to next
+          currentSlide = (currentSlide + 1) % slides.length;
+          
+          // Fade in next
+          slides[currentSlide].classList.remove('opacity-0', 'scale-100');
+          slides[currentSlide].classList.add('opacity-100', 'scale-105');
+        }, 5000); // Change image every 5 seconds
+      }
+    });
+  </script>
+</body>
+</html>
